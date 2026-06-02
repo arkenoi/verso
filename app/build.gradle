@@ -1,0 +1,53 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace "com.glanc.verso"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.glanc.verso"
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName "0.1"
+    }
+
+    signingConfigs {
+        local {
+            def ksFile = rootProject.file("release.jks")
+            if (ksFile.exists()) {
+                storeFile ksFile
+                storePassword "password"
+                keyAlias "verso"
+                keyPassword "password"
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.local
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.local
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig false
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.core:core:1.17.0'
+    implementation 'com.google.android.material:material:1.13.0'
+    implementation 'com.google.mlkit:barcode-scanning:17.3.0'
+    implementation 'com.google.zxing:core:3.5.3'
+}

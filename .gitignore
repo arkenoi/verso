@@ -1,0 +1,15 @@
+# Build / generated
+build/
+.gradle/
+.idea/
+*.iml
+.DS_Store
+local.properties
+
+# Signing
+release.jks
+*.keystore
+keystore.properties
+
+# OS
+Thumbs.db
