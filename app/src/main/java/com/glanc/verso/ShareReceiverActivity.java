@@ -327,7 +327,7 @@ public class ShareReceiverActivity extends AppCompatActivity {
             Bitmap qr = CodeRenderer.render(raw, b.getFormat(), 1024);
             if (qr == null) continue;
             bitmaps.add(qr);
-            formats.add(formatLabel(b.getFormat()));
+            formats.add(CodeRenderer.formatLabel(b.getFormat()));
             payloads.add(raw);
         }
         if (bitmaps.isEmpty()) {
@@ -346,7 +346,7 @@ public class ShareReceiverActivity extends AppCompatActivity {
             Bitmap qr = CodeRenderer.render(c.value, c.mlkitFormat, 1024);
             if (qr == null) continue;
             bitmaps.add(qr);
-            formats.add(formatLabel(c.mlkitFormat));
+            formats.add(CodeRenderer.formatLabel(c.mlkitFormat));
             payloads.add(c.value);
         }
         if (bitmaps.isEmpty()) {
@@ -384,24 +384,4 @@ public class ShareReceiverActivity extends AppCompatActivity {
         finish();
     }
 
-    // ---------- format label ----------
-
-    private static String formatLabel(int mlkitFormat) {
-        switch (mlkitFormat) {
-            case Barcode.FORMAT_QR_CODE:     return "QR";
-            case Barcode.FORMAT_AZTEC:       return "Aztec";
-            case Barcode.FORMAT_PDF417:      return "PDF417";
-            case Barcode.FORMAT_DATA_MATRIX: return "Data Matrix";
-            case Barcode.FORMAT_CODE_128:    return "Code 128";
-            case Barcode.FORMAT_CODE_39:     return "Code 39";
-            case Barcode.FORMAT_CODE_93:     return "Code 93";
-            case Barcode.FORMAT_CODABAR:     return "Codabar";
-            case Barcode.FORMAT_EAN_13:      return "EAN-13";
-            case Barcode.FORMAT_EAN_8:       return "EAN-8";
-            case Barcode.FORMAT_ITF:         return "ITF";
-            case Barcode.FORMAT_UPC_A:       return "UPC-A";
-            case Barcode.FORMAT_UPC_E:       return "UPC-E";
-            default:                         return "";
-        }
-    }
 }
